@@ -1,0 +1,24 @@
+---
+import {navigation} from '../../data/site';
+const current=Astro.url.pathname;
+---
+<button class="drawer-toggle" type="button" aria-controls="mobile-drawer" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<dialog id="mobile-drawer" aria-labelledby="drawer-title"><div class="drawer-head"><h2 id="drawer-title">Navigation</h2><button type="button" class="drawer-close" aria-label="Close navigation"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><nav aria-label="Mobile navigation">{navigation.map(({label,href})=><a href={href} tabindex="0" aria-current={current===href?'page':href==='/work/'&&current.startsWith(href)?'location':undefined}>{label}</a>)}</nav></dialog>
+<script>
+const dialog=document.querySelector<HTMLDialogElement>('#mobile-drawer');
+const toggle=document.querySelector<HTMLButtonElement>('.drawer-toggle');
+const close=document.querySelector<HTMLButtonElement>('.drawer-close');
+dialog?.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const controls = [...dialog.querySelectorAll<HTMLElement>('button, a[href]')];
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault(); last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault(); first?.focus();
+  }
+});
+if(dialog && toggle && close){toggle.addEventListener('click',()=>{dialog.showModal();document.documentElement.classList.add('drawer-open');toggle.setAttribute('aria-expanded','true');close.focus()});close.addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{document.documentElement.classList.remove('drawer-open');toggle.setAttribute('aria-expanded','false');if(toggle.getClientRects().length)toggle.focus()});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});matchMedia('(min-width:1024px)').addEventListener('change',e=>{if(e.matches&&dialog.open)dialog.close()});}
+</script>
+<style>.drawer-toggle,.drawer-close{min-width:48px;min-height:48px;background:transparent;color:var(--color-text);border:1px solid var(--color-control);border-radius:4px;font-size:24px}.drawer-toggle{display:none}dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(360px,90vw);max-width:100%;height:100%;max-height:100%;background:var(--color-surface);color:var(--color-text);border:0;padding:24px}dialog::backdrop{background:#000a}.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{display:grid;margin-top:24px}nav a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--color-border);text-decoration:none}nav a[aria-current]{text-decoration:underline}@media(max-width:1023px){.drawer-toggle{display:inline-grid;place-items:center}} </style>

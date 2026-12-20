@@ -1,0 +1,34 @@
+{
+  "name": "portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "test:smoke": "node tests/browser-smoke.cjs",
+    "test:performance": "node tests/performance.mjs",
+    "prepare:vercel": "node scripts/prepare-vercel.mjs"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "lighthouse": "^13.9.1",
+    "typescript": "6.0.3"
+  }
+}

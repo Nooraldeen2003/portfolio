@@ -1,0 +1,13 @@
+---
+import type { ProjectScreen } from '../../data/project-media';
+interface Props { screens: readonly ProjectScreen[]; desktop?: boolean; zoom?: boolean; captions?: boolean }
+const { screens, desktop = false, zoom = false, captions = true } = Astro.props;
+---
+<div class:list={['screen-set', { 'screen-set--desktop': desktop, 'screen-set--captioned': captions }]} style={`--screen-count:${screens.length}`}>
+  {screens.map(screen => <figure class="screen-panel">
+    {zoom ? <a class="screen-zoom" href={screen.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size ${screen.label} screenshot (new tab)`}>
+      <img src={screen.src} alt={screen.label} width={screen.width} height={screen.height} loading="lazy" decoding="async" />
+    </a> : <img src={screen.src} alt="" width={screen.width} height={screen.height} loading="lazy" decoding="async" />}
+    {captions && <figcaption>{screen.label}{zoom && <span aria-hidden="true"> ↗</span>}</figcaption>}
+  </figure>)}
+</div>

@@ -1,60 +1,48 @@
-# Nooraldeen Alnasarat - Portfolio
+# Nooraldeen Alnasarat — Portfolio
 
-A luxury, responsive, multi-page personal portfolio presenting Nooraldeen Alnasarat as a software engineering graduate focused on backend development, RESTful APIs, relational databases, and digital products.
+The adopted English-language portfolio: Astro, TypeScript and CSS, original project media, PetSense and SAWA case studies, resume and contact links. Responsive static output; no backend, database, analytics or contact-form service.
 
-## Live Website
+This replaces the previous HTML implementation **in the same repository**, preserving its Git history. The old version is archived at [`codex/legacy-portfolio-461e130`](https://github.com/Nooraldeen2003/portfolio/tree/codex/legacy-portfolio-461e130), commit `461e130`. The retained `assets/docs/Microsoft_Azure_Fundamentals_AZ-900.pdf` keeps the existing GitHub certificate link working.
 
-[nooraldeen2003.github.io/portfolio](https://nooraldeen2003.github.io/portfolio/)
+## Develop and verify
 
-## Pages
+Use Node.js **24.x** and npm. Fonts and approved public media/resume are included.
 
-- Home — introduction, core stack, and featured work
-- About — background, technical direction, and working toolkit
-- Projects - PetSense and AI Photo Coach system analysis
-- Certificates - Microsoft Azure Fundamentals and Turkish language study
-- Contact - email, LinkedIn, GitHub, and location
-
-## Technologies
-
-- Semantic HTML5
-- Modern CSS3
-- Vanilla JavaScript
-- Canvas-based ambient data network
-- Interactive skill-logo field that shifts from floating motion into clear technology categories
-- Accessible inline SVG brand icons
-- Cinematic motion, depth, and responsive microinteractions
-
-No frameworks or build tools are required.
-
-## Run locally
-
-Open `index.html` directly in a browser, or serve the folder with any static web server. For example:
-
-```bash
-python -m http.server 8000
+```sh
+npm ci
+npm run dev
 ```
 
-Then visit `http://localhost:8000`.
+Open the URL printed by Astro (normally localhost:4321). Verification:
 
-## Deploy to GitHub Pages
+```sh
+npm run check
+npm run build
+npx playwright install chromium firefox webkit
+npm test
+npm audit
+```
 
-1. Push the project to the `portfolio` repository.
-2. In GitHub, open **Settings > Pages**.
-3. Select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-4. The site will be available at `https://nooraldeen2003.github.io/portfolio/`.
+Tests use their own preview on port 4322; stop an existing Astro preview for this folder first. On Windows, stop dev before `npm ci` to avoid locking the native compiler. Generated reports, dependency folders, private local notes, deployment artifacts and ZIP files are ignored by Git.
 
-## Assets
+## Vercel — prepared, not deployed
 
-- `assets/images/profile.png` - optimized profile photo
-- `assets/docs/Nooraldeen_Alnasarat_CV.pdf` - downloadable CV
-- `assets/docs/Microsoft_Azure_Fundamentals_AZ-900.pdf` - viewable Microsoft certificate
+Root `vercel.json` sets Astro, `npm ci`, `npm run build`, `dist`, legacy URL redirects and security headers. Node is pinned to 24.x. Automatic Git-triggered deployments are disabled (`git.deploymentEnabled: false`) so pushing does not publish a Vercel release on the owner's behalf.
 
-## Privacy
+Generate a standalone manual-deployment folder:
 
-This portfolio intentionally does not publish private project source code, database scripts, API keys, or sensitive project information.
+```sh
+npm run prepare:vercel
+```
 
-## Contact
+The local artifact is **`vercel/ready/.vercel/output/`**. This command does not log in, create/link a project, upload or deploy. Read [the owner's deployment guide](vercel/README.md). The generator/configuration are tracked; generated ready folders and ZIP files stay local.
 
-- Email: [nooraldeen.alnasarat03@gmail.com](mailto:nooraldeen.alnasarat03@gmail.com)
-- LinkedIn: [Nooraldeen Alnasarat](https://www.linkedin.com/in/nooraldeen-alnasarat-7274792aa/)
-- GitHub: [Nooraldeen2003](https://github.com/Nooraldeen2003)
+Local/preview builds default to `noindex`. The manual release package enables indexing for public pages; the playground and 404 stay unindexed. Vercel production builds also enable indexing unless `PUBLIC_INDEX_SITE=false` is set. Set `PUBLIC_SITE_URL` to the final HTTPS origin for canonical URLs; Vercel's production-domain environment variable is used automatically when available. Local builds never invent a domain.
+
+Routes: `/`, `/work/`, `/work/petsense/`, `/work/sawa/`, `/about/`, `/contact/`, `/resume/`. The unindexed `/design-system/` is a component playground. Unknown routes return a custom 404, not the homepage.
+
+## Boundaries
+
+The owner approved the original CV with its contact details. The supplied SAWA screenshot contains names/avatars: review permissions before public release if these are not demo accounts. Private application source, internal schemas, environment files and local review notes are not publication assets.
+
+Historic QA reports are in `docs/`; automated local checks are not WCAG certification or live-host verification. No new GitHub repo, deployment credentials or automatic Vercel deploy workflow is required. Existing GitHub Pages settings are not changed; a source-root migration to Astro does not by itself configure GitHub Pages to build Astro.

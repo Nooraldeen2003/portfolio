@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/sections/SectionHeading.astro';
+import ExperienceItem from '../components/sections/ExperienceItem.astro';
+import SkillTag from '../components/ui/SkillTag.astro';
+import Button from '../components/ui/Button.astro';
+// Keep personal skill claims aligned with the supplied resume, not project-wide stacks.
+const skills = [
+  {title:'Languages',items:['C#','C++','Python']},
+  {title:'Backend & web',items:['ASP.NET Core Web API (.NET 8)','REST APIs','HTML & CSS (Basic)']},
+  {title:'Databases',items:['SQL Server','Oracle Database','Basic SQL','Database Design & Normalization']},
+  {title:'Concepts & practices',items:['OOP Fundamentals','Data Structures','Basic Algorithmic Problem-Solving','Requirements Analysis','Technical Documentation','Agile/Scrumban']},
+  {title:'Development tools',items:['Git','GitHub','Visual Studio','VS Code','SSMS','Swagger']},
+];
+---
+<BaseLayout title="About" description="About Nooraldeen Alnasarat: software engineering, technical skills, education, project experience and Azure Fundamentals certification.">
+  <section class="page-intro stack"><p class="eyebrow">Portfolio / About</p><h1>Behind the work.</h1><p class="intro muted">I am a software engineer and co-founder at SAWA. My interests span system design, software development and entrepreneurship, with a focus on transforming ideas into practical digital products.</p><img class="about-portrait portrait-photo" src="/images/portrait.webp" alt="Nooraldeen Alnasarat" width="1365" height="2048" loading="lazy" decoding="async"/></section>
+  <section class="section stack"><SectionHeading index="01" label="Experience" title="Professional experience."/><ExperienceItem date="2026 — Present" title="Co-Founder" organization="SAWA" description="Product development and software engineering."/></section>
+  <section class="section stack"><SectionHeading index="02" label="Academic experience" title="Education & projects."/><ExperienceItem date="2026" title="B.Sc. Software Engineering" organization="Al-Hussein Bin Talal University"/><ExperienceItem date="2026" title="Project Team Leader" organization="PetSense" description="System analysis, database design, backend development and team coordination."/></section>
+  <section class="section stack"><SectionHeading index="03" label="Skills" title="Technical expertise."/><div class="editorial-grid">{skills.map(group=><div class="span-half stack"><h3>{group.title}</h3><div class="actions">{group.items.map(item=><SkillTag>{item}</SkillTag>)}</div></div>)}</div></section>
+  <section class="section stack">
+    <SectionHeading index="04" label="Recognition" title="Achievements & credentials."/>
+    <ExperienceItem date="October 2026" title="Third place" organization="Ma’an Entrepreneurship Hackathon"/>
+    <article class="certification-card" aria-labelledby="azure-cert-title">
+      <div class="certification-heading">
+        <span class="microsoft-brand" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="certification-issuer">MICROSOFT · CERTIFICATION</span>
+      </div>
+      <div class="certification-content">
+        <div class="stack">
+          <h3 id="azure-cert-title">Microsoft Certified: Azure Fundamentals</h3>
+          <p class="muted">Foundational knowledge of cloud concepts, core Microsoft Azure services, security, governance and Azure management.</p>
+          <dl class="certification-meta">
+            <div><dt>Credential</dt><dd>AZ-900</dd></div>
+            <div><dt>Issuer</dt><dd>Microsoft</dd></div>
+            <div><dt>Focus</dt><dd>Cloud fundamentals</dd></div>
+          </dl>
+        </div>
+        <a class="certification-link" href="https://github.com/Nooraldeen2003/portfolio/blob/main/assets/docs/Microsoft_Azure_Fundamentals_AZ-900.pdf" target="_blank" rel="noopener noreferrer" aria-label="View certificate — original Microsoft Azure Fundamentals PDF on GitHub">
+          View certificate <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </article>
+  </section>
+  <section class="section stack"><SectionHeading index="05" label="Beyond work" title="Learning & community."/><div class="editorial-grid">{[{title:'Volunteering & community',text:'Community engagement and university activities.'},{title:'Languages',text:'Arabic (Native), English (A2).'}, {title:'Professional interests',text:'System design, software engineering and entrepreneurship.'},{title:'Personal philosophy',text:'Practical solutions, continuous learning and thoughtful collaboration.'}].map(item=><article class="span-half stack"><h3>{item.title}</h3><p class="muted">{item.text}</p></article>)}</div><div><Button href="/resume/">Explore my resume</Button></div></section>
+</BaseLayout>

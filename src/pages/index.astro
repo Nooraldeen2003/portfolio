@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import SectionHeading from '../components/sections/SectionHeading.astro';
+import ProjectCard from '../components/sections/ProjectCard.astro';
+import ExperienceItem from '../components/sections/ExperienceItem.astro';
+---
+<BaseLayout title="Home">
+  <section class="hero editorial-grid">
+    <div class="hero-copy stack">
+      <p class="eyebrow">Software engineering / Entrepreneurship</p>
+      <p class="intro">I'm Nooraldeen Alnasarat.</p>
+      <h1>Software Engineer.<br/><span class="muted">Co-Founder at SAWA.</span></h1>
+      <p class="intro muted">Designing software systems and building digital products that solve real-world problems.</p>
+      <div class="actions"><Button href="/work/">View my work</Button><Button href="/resume/" variant="secondary">Resume</Button></div>
+    </div>
+    <figure class="portrait"><img class="portrait-photo" src="/images/portrait.webp" alt="Nooraldeen Alnasarat" width="1365" height="2048" fetchpriority="high" decoding="async"/></figure>
+  </section>
+  <section class="section stack"><SectionHeading index="01" label="Selected work" title="Selected work." description="From system design to digital products."/>
+    <div class="editorial-grid"><div class="span-half"><ProjectCard title="SAWA" cover="/images/sawa-cover.webp" alt="SAWA travel group interface" href="/work/sawa/" role="Co-Founder · Software Engineering" category="Social travel platform" summary="Social travel and shared experiences."/></div><div class="span-half"><ProjectCard title="PetSense" cover="/images/petsense-cover.webp" alt="PetSense home and analysis screens" href="/work/petsense/" role="Team Leader · Backend Development" category="Graduation project" summary="An integrated pet care application."/></div></div>
+  </section>
+  <section class="section stack"><SectionHeading index="02" label="Expertise" title="What I do."/><div class="expertise">{[{name:'Software Engineering',detail:'Translate requirements into maintainable software.'},{name:'System Analysis & Design',detail:'Model workflows, requirements and system boundaries.'},{name:'Backend & Databases',detail:'Build APIs and relational data models.'},{name:'Product Development',detail:'Connect technical decisions with product and business needs.'}].map(({name,detail})=><div><h3>{name}</h3><p class="muted">{detail}</p></div>)}</div></section>
+  <section class="section stack"><SectionHeading index="03" label="Experience" title="My journey."/><ExperienceItem date="2026 — Present" title="Co-Founder" organization="SAWA"/><ExperienceItem date="October 2026" title="Third place" organization="Ma’an Entrepreneurship Hackathon"/><div><Button href="/about/" variant="text">More about me</Button></div></section>
+</BaseLayout>

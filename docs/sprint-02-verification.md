@@ -1,0 +1,4 @@
+# Sprint 02 — implementation and verification
+Source changes: tokens, responsive grid, typography, controls, wordmark, native dialog drawer, footer, playground. Original routes retained. Geist and Geist Mono are declared with fallback fonts; local font binaries still need to be obtained from official distribution. No contact endpoint or final images added. No remote changes.
+
+Runtime verification blocked: environment Node 22.16.0 is below project requirement Node 24; npm ci offline failed due to missing cache, online installation also failed. No Astro build, type check or browser accessibility test claimed. On Node 24 run npm ci, npm run check, npm run build, npm run dev and visit /design-system/. Check drawer open/close/Escape/focus return, keyboard tab order, widths 320/768/1024/1440, form labels and error states, reduced motion and links. Playground should be removed or excluded from production in Sprint 07.

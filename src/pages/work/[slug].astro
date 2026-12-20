@@ -1,0 +1,41 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkillTag from '../../components/ui/SkillTag.astro';
+import ScreenSet from '../../components/sections/ScreenSet.astro';
+import { projectMedia, type ProjectMediaId } from '../../data/project-media';
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map(project => ({ params: { slug: project.id }, props: { project } }));
+}
+interface Props { project: CollectionEntry<'projects'>; }
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const data = project.data;
+const media = projectMedia[project.id as ProjectMediaId];
+const allProjects = (await getCollection('projects', ({ data }) => !data.draft)).sort((a,b)=>a.data.order-b.data.order);
+const next = allProjects.find(p=>p.id!==project.id);
+---
+<BaseLayout title={data.title + ' — Case Study'} description={data.summary}>
+  <header class="case-intro stack">
+    <a class="back-link" href="/work/">← All work</a>
+    <p class="eyebrow">{data.category} / {data.year}</p>
+    <h1>{data.title}<span class="muted">.</span></h1>
+    <p class="intro muted">{data.summary}</p>
+    <dl class="case-meta"><div><dt>Role</dt><dd>{data.role}</dd></div><div><dt>Project</dt><dd>{data.category}</dd></div><div><dt>Year</dt><dd>{data.year}</dd></div></dl>
+    <div class="cluster">{data.stack.map(tech=><SkillTag>{tech}</SkillTag>)}</div>
+    <div class:list={['case-showcase', { 'case-showcase--desktop': project.id === 'sawa' }]}>
+      <ScreenSet screens={media.groups[0].screens} desktop={project.id === 'sawa'} zoom />
+    </div>
+  </header>
+  <section class="architecture-panel" aria-labelledby="architecture-preview">
+    <div><p class="eyebrow">System overview</p><h2 id="architecture-preview">Architecture at a glance.</h2></div>
+    <ol class="architecture-flow">{data.architecture.map((layer)=><li><h3>{layer.title}</h3><p class="muted">{layer.detail}</p></li>)}</ol>
+    <p class="muted architecture-caption">High-level conceptual view.</p>
+  </section>
+  <div class="editorial-grid case-grid">
+    <aside class="case-sidebar"><nav aria-label="Case study contents"><h2>Contents</h2><ol>{headings.filter(h=>h.depth===2).map(h=><li><a href={'#'+h.slug}>{h.text}</a></li>)}</ol></nav></aside>
+    <article class="case-prose"><Content/><div class="project-storyboard">{media.groups.slice(1).map((group, index) => <section class="storyboard-group" aria-label={group.title}><div class="storyboard-heading"><span class="eyebrow">0{index + 2} / Interface collection</span><h3>{group.title}</h3><p class="muted">Select a screen to view the original, full-size image.</p></div><div class="case-showcase"><ScreenSet screens={group.screens} zoom /></div></section>)}</div><div class="case-links cluster">{data.links.map(link=><a class="btn btn-secondary" href={link.href}>{link.label}</a>)}</div></article>
+  </div>
+  {next && <section class="next-project stack"><p class="eyebrow">Next case study</p><h2><a href={`/work/${next.id}/`}>{next.data.title}</a></h2><p class="muted">{next.data.summary}</p></section>}
+</BaseLayout>

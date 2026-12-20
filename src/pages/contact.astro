@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Contact" description="Contact Nooraldeen Alnasarat for professional opportunities and collaborations.">
+<section class="page-intro stack"><p class="eyebrow">Portfolio / Contact</p><h1>Let's connect.</h1><p class="intro muted">Open to professional opportunities, collaborations and conversations about technology and entrepreneurship.</p></section>
+<section class="section editorial-grid contact-grid"><div class="contact-details stack"><h2>Find me.</h2><p class="muted">Based in Jordan.</p></div><div class="contact-fields stack"><h2>Get in touch.</h2><a class="btn btn-primary" href={`mailto:${site.email}`}>Send an email</a><p class="muted contact-email">{site.email}</p><a class="btn btn-secondary" href={site.linkedin}>LinkedIn</a><a class="btn btn-secondary" href={site.github}>GitHub</a><a class="btn btn-secondary" href={site.sawa}>SAWA website</a></div></section>
+</BaseLayout>

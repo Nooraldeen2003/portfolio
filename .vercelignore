@@ -1,0 +1,12 @@
+/.git/
+/.private/
+/docs/
+/tests/
+/test-results/
+/playwright-report/
+/vercel/
+/node_modules/
+/.astro/
+/dist/
+.env*
+*.zip

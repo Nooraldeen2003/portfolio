@@ -1,0 +1,6 @@
+---
+import Wordmark from './brand/Wordmark.astro';
+import {site} from '../data/site';
+---
+<footer class="container"><div class="cta"><h2><a href="/contact/">Let's connect.</a></h2><p class="muted">Opportunities &amp; collaborations.</p></div><div class="footer-bottom"><Wordmark/><small class="muted">© 2026 {site.name}</small><div class="cluster"><a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a><a href={`mailto:${site.email}`}>Email</a></div><a href="#top">Back to top</a></div></footer>
+<style>footer{border-top:1px solid var(--color-border);padding-block:48px}.cta{display:grid;gap:12px;padding-bottom:32px}.cta a{text-decoration:none}.cta a:hover{text-decoration:underline}.footer-bottom{border-top:1px solid var(--color-border);padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}.footer-bottom a{min-height:44px;display:inline-flex;align-items:center}</style>

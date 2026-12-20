@@ -1,0 +1,19 @@
+---
+import SkillTag from '../ui/SkillTag.astro';
+import ProjectPreview from './ProjectPreview.astro';
+interface Props { title:string; href:string; role:string; cover?:string; alt?:string; summary?:string; category?:string; year?:string; stack?:string[]; headingLevel?:2|3 }
+const {title,href,role,cover,alt='',summary,category,year,stack=[],headingLevel=3}=Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const projectId = title === 'SAWA' ? 'sawa' : title === 'PetSense' ? 'petsense' : undefined;
+---
+<article class="project-card">
+  {projectId ? <ProjectPreview project={projectId} href={href} /> : <a href={href} class="project-cover">
+    {cover ? <img src={cover} alt={alt} loading="lazy" width="1280" height="720"/> : <div class="project-cover-type" aria-hidden="true"><span>{title==='SAWA'?'SΛWΛ':title}</span><small>{category || 'Project case study'}</small></div>}
+  </a>}
+  <div class="project-info stack">
+    {year && <p class="eyebrow">{year} / {category}</p>}
+    <div class="project-title"><Heading><a href={href}>{title}</a></Heading><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M7 7h10v10"/></svg></div>
+    <p class="muted">{role}</p>{summary && <p>{summary}</p>}
+    {stack.length>0 && <div class="cluster">{stack.slice(0,4).map(t=><SkillTag>{t}</SkillTag>)}</div>}
+  </div>
+</article>

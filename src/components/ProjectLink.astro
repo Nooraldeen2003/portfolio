@@ -1,0 +1,13 @@
+---
+interface Props { title: string; summary: string; href: string; }
+const { title, summary, href } = Astro.props;
+---
+<article>
+  <h2><a href={href}>{title}</a></h2>
+  <p class="muted">{summary}</p>
+</article>
+<style>
+  article { border: 1px solid var(--color-border); border-radius: var(--radius); padding: 24px; background: var(--color-surface); }
+  h2 { margin-top: 0; }
+  a { display: inline-flex; min-height: var(--touch-target); align-items: center; }
+</style>

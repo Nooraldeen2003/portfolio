@@ -1,0 +1,80 @@
+---
+import { projectMedia, type ProjectMediaId } from '../../data/project-media';
+import ScreenSet from './ScreenSet.astro';
+interface Props { project: ProjectMediaId; href: string }
+const { project, href } = Astro.props;
+const media = projectMedia[project];
+---
+<project-preview class:list={['project-preview', `project-preview--${project}`]} data-active="-1" role="group" aria-label={`${media.name} interface preview`}>
+  <div class="media-stage">
+    <div class="media-brand" aria-hidden="true">
+      <div class:list={['brand-mark', project === 'petsense' ? 'brand-mark--splash' : 'brand-mark--sawa']}>
+        <img src={media.logo} alt="" width={project === 'petsense' ? 1264 : 1000} height={project === 'petsense' ? 2736 : 1000} loading="lazy" decoding="async" />
+      </div>
+      <span class="media-brand-label">{media.kind}</span>
+    </div>
+    {media.groups.map((group, index) => <div class="media-frame" data-frame={index} data-caption={group.title} aria-hidden="true">
+      <ScreenSet screens={group.screens} desktop={project === 'sawa'} captions={false} />
+    </div>)}
+    <a class="media-case-link" href={href} tabindex="0" aria-label={`Explore ${media.name} case study`}></a>
+  </div>
+  <div class="media-toolbar">
+    <span class="media-caption" aria-live="off">{media.name}</span>
+    <div class="media-controls">
+      <button type="button" data-previous hidden aria-label={`Previous ${media.name} preview`}>←</button>
+      <button type="button" data-toggle aria-label={`Preview screens — ${media.name}`}><span data-toggle-label>Preview screens</span><span aria-hidden="true"> ⤢</span></button>
+      <button type="button" data-next hidden aria-label={`Next ${media.name} preview`}>→</button>
+    </div>
+  </div>
+</project-preview>
+<script>
+  class ProjectPreview extends HTMLElement {
+    private timer?: ReturnType<typeof setInterval>;
+    private controller?: AbortController;
+    connectedCallback() {
+      this.controller?.abort();
+      this.controller = new AbortController();
+      const { signal } = this.controller;
+      const frames = [...this.querySelectorAll<HTMLElement>('[data-frame]')];
+      const toggle = this.querySelector<HTMLButtonElement>('[data-toggle]')!;
+      const previous = this.querySelector<HTMLButtonElement>('[data-previous]')!;
+      const next = this.querySelector<HTMLButtonElement>('[data-next]')!;
+      const caption = this.querySelector<HTMLElement>('.media-caption')!;
+      const label = this.querySelector<HTMLElement>('[data-toggle-label]')!;
+      const originalCaption = caption.textContent;
+      const originalToggleLabel = toggle.getAttribute('aria-label')!;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let current = -1;
+      const show = (index: number) => {
+        current = index;
+        this.dataset.active = String(index);
+        frames.forEach((frame, i) => frame.toggleAttribute('data-visible', i === index));
+        caption.textContent = index < 0 ? originalCaption : frames[index].dataset.caption!;
+        label.textContent = index < 0 ? 'Preview screens' : 'Show logo';
+        toggle.setAttribute('aria-label', index < 0 ? originalToggleLabel : `Show logo — ${originalCaption}`);
+        previous.hidden = next.hidden = index < 0 || frames.length < 2;
+      };
+      const reset = () => { this.stop(); show(-1); };
+      const advance = (direction: number) => { this.stop(); show((Math.max(current, 0) + direction + frames.length) % frames.length); };
+      this.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        this.stop(); show(0);
+        if (!motion.matches && frames.length > 1) this.timer = setInterval(() => show((current + 1) % frames.length), 2800);
+      }, { signal });
+      this.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') reset(); }, { signal });
+      toggle.addEventListener('click', () => { this.stop(); show(current < 0 ? 0 : -1); }, { signal });
+      previous.addEventListener('click', () => advance(-1), { signal });
+      next.addEventListener('click', () => advance(1), { signal });
+      this.addEventListener('focusout', event => { if (!this.contains(event.relatedTarget as Node | null)) reset(); }, { signal });
+      this.addEventListener('keydown', event => { if (event.key === 'Escape') { reset(); toggle.focus(); } }, { signal });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); }, { signal });
+      motion.addEventListener('change', reset, { signal });
+      const observer = new IntersectionObserver(entries => { if (!entries[0].isIntersecting) reset(); });
+      observer.observe(this);
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    }
+    private stop() { if (this.timer !== undefined) clearInterval(this.timer); this.timer = undefined; }
+    disconnectedCallback() { this.stop(); this.controller?.abort(); }
+  }
+  if (!customElements.get('project-preview')) customElements.define('project-preview', ProjectPreview);
+</script>

@@ -1,0 +1,5 @@
+---
+interface Props {date:string;title:string;organization:string;description?:string}
+const {date,title,organization,description}=Astro.props;
+---
+<article class="experience-item"><p class="eyebrow">{date}</p><div><h3>{title}</h3><p>{organization}</p>{description && <p class="muted">{description}</p>}</div></article>

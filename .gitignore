@@ -1,13 +1,16 @@
-# Local source assets (optimized public copies live under assets/)
-DSC00586.jpg
-Microsoft Certificate.pdf
-NOORALDEEN_ALNASARAT_CV55.pdf
-
-# OS and editor files
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
 .DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Nested local backup repository
-/portfiolo/
+*.log
+test-results/
+playwright-report/
+.private/
+docs/qa/
+vercel/ready/
+vercel/*.zip
+*.zip

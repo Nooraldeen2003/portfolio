@@ -1,0 +1,6 @@
+---
+interface Props { href?: string; variant?: 'primary'|'secondary'|'text'; type?: 'button'|'submit'|'reset'; disabled?: boolean; }
+const {href,variant='primary',type='button',disabled=false}=Astro.props;
+const cls=`btn btn-${variant}`;
+---
+{href && !disabled ? <a class={cls} href={href}><slot /></a> : <button class={cls} type={type} disabled={disabled}><slot /></button>}
